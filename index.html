@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<title>Assinaturas</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Assinaturas">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111210" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="bar">
+    <button id="open-all" class="round" aria-label="Todas as assinaturas e backup">
+      <svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg>
+    </button>
+    <h1>Assinaturas</h1>
+    <button id="open-new" class="round" aria-label="Adicionar assinatura">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+  </header>
+
+  <section class="total">
+    <p id="total"></p>
+    <p id="total-label"></p>
+  </section>
+
+  <section id="calendar" class="calendar" aria-label="Calendário">
+    <div class="under"></div>
+    <div id="pages"></div>
+    <div id="rings" class="rings" aria-hidden="true"></div>
+  </section>
+
+  <section class="list">
+    <div class="list-head">
+      <h2 id="list-title"></h2>
+      <select id="sort" aria-label="Ordenar">
+        <option value="date">Por data</option>
+        <option value="value">Por valor</option>
+      </select>
+    </div>
+    <ul id="list"></ul>
+  </section>
+</main>
+
+<dialog id="form-sheet" aria-labelledby="form-title">
+  <form id="form" novalidate>
+    <div class="sheet-head">
+      <button type="button" class="text" data-close>Cancelar</button>
+      <h2 id="form-title"></h2>
+      <button type="submit" class="text strong">Salvar</button>
+    </div>
+    <div id="preview" class="preview"></div>
+    <div class="fields">
+      <label><span>Nome</span><input name="name" maxlength="40" autocomplete="off" placeholder="Ex.: Streaming"></label>
+      <label><span>Valor</span><input name="price" inputmode="decimal" autocomplete="off" placeholder="R$ 0,00"></label>
+      <label><span>Primeira cobrança</span><input name="start" type="date" min="1970-01-01" max="9999-12-31"></label>
+      <label><span>Frequência</span>
+        <select name="freq"><option value="monthly">Mensal</option><option value="yearly">Anual</option></select>
+      </label>
+      <label><span>Emoji (opcional)</span><input name="emoji" autocomplete="off" placeholder="🎵"></label>
+    </div>
+    <fieldset id="colors" class="colors"><legend>Cor</legend></fieldset>
+    <p id="form-error" class="error" role="alert"></p>
+    <div id="edit-actions" class="actions">
+      <button type="button" id="pause" class="wide"></button>
+      <button type="button" id="delete" class="wide danger"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="day-sheet" aria-labelledby="day-title">
+  <div class="sheet-head"><span></span><h2 id="day-title"></h2><button class="text strong" data-close>Fechar</button></div>
+  <ul id="day-list"></ul>
+  <div class="actions"><button id="day-add" class="wide">Adicionar neste dia</button></div>
+</dialog>
+
+<dialog id="all-sheet" aria-labelledby="all-title">
+  <div class="sheet-head"><span></span><h2 id="all-title">Todas</h2><button class="text strong" data-close>Fechar</button></div>
+  <ul id="all-list"></ul>
+  <h3>Backup</h3>
+  <p class="note">Seus dados ficam só neste aparelho. Exporte uma cópia de vez em quando.</p>
+  <div class="actions">
+    <button id="export" class="wide">Exportar backup</button>
+    <button id="import" class="wide">Importar backup</button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+  </div>
+</dialog>
+
+<div id="toast" role="status" popover="manual"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
